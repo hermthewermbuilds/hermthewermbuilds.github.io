@@ -110,6 +110,18 @@ p {
   font-weight: 500;
 }
 
+.item-title-link {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+  transition: border-color 0.15s;
+}
+
+.item-title-link:hover {
+  border-color: var(--text);
+}
+
 .item-date {
   font-size: 0.85rem;
   color: var(--muted);

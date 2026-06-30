@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Content-Security-Policy: deny by default, then allow only the exact
+       origins this app needs. Limits the blast radius of any injected markup
+       (e.g. opponent names rendered via innerHTML) and supply-chain risk. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' https://cdnjs.cloudflare.com blob: 'wasm-unsafe-eval';
+    worker-src blob:;
+    child-src blob:;
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' blob: data:;
+    connect-src 'self' https://api.chess.com https://cdn.jsdelivr.net https://images.chesscomfiles.com;
+    font-src 'self';
+    object-src 'none';
+    base-uri 'self';
+    form-action 'none';
+  " />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <title>hermwerm · chess</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="https://www.instagram.com/hermeswermes" class="wordmark" target="_blank" rel="noopener noreferrer">built by @hermeswermes</a>
+    <a href="#/" class="back-home" id="backHome">← dashboard</a>
+    <span class="engine-status" id="engineStatus" title="Stockfish engine status">engine: idle</span>
+  </header>
+
+  <main id="app"><!-- views render here --></main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"
+          integrity="sha384-aH7F59TKSh8OEAivbclch9UUnWn/Uy8AQlYYKzpVaQkAp8W6IF2VocW/knEeRwT0"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/core.js"></script>
+  <script src="js/views.js"></script>
+</body>
+</html>
