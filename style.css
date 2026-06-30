@@ -150,34 +150,21 @@ footer p {
   color: var(--muted);
 }
 
-/* Tooltip */
-.tip-anchor {
-  position: relative;
+/* Expand on hover */
+.item {
   cursor: default;
-  border-bottom: 1px dashed var(--muted);
-  padding-bottom: 1px;
 }
 
-.tip {
-  display: none;
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
-  width: 480px;
-  max-width: 90vw;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 12px 14px;
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--muted);
-  line-height: 1.65;
-  z-index: 10;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+.expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding-bottom 0.35s ease;
+  padding-bottom: 0;
 }
 
-.tip-anchor:hover .tip {
-  display: block;
+.item:hover .expand {
+  max-height: 400px;
+  padding-bottom: 10px;
 }
 
 /* Mobile */
