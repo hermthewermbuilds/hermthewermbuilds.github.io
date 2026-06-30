@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>hermes yen</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .tip-anchor { position: relative; cursor: default; border-bottom: 1px dashed #888; padding-bottom: 1px; }
+    .tip { display: none; position: absolute; top: calc(100% + 10px); left: 0; width: 480px; max-width: 90vw; background: #fff; border: 1px solid #e5e5e5; padding: 12px 14px; font-size: 0.875rem; font-weight: 400; color: #888; line-height: 1.65; z-index: 10; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .tip-anchor:hover .tip { display: block; }
+  </style>
 </head>
 <body>
   <main>
